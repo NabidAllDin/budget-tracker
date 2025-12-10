@@ -1,0 +1,158 @@
+/* --- CONTAINER --- */
+.stats-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+/* --- SHARED CARD STYLES --- */
+.stat-card {
+  border-radius: 20px;
+  padding: 25px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 180px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* --- 1. BUDGET CARD (Wide, Flex: 1.8) --- */
+.budget-card {
+  flex: 1.8; /* Takes up almost 2x space */
+  background-color: #171717;
+}
+
+/* Internal Layout for Budget Card */
+.budget-main-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end; /* Aligns text bottom with chart bottom */
+  width: 100%;
+}
+
+.budget-text h1 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.budget-text span {
+  font-size: 0.9rem;
+  color: #888;
+}
+
+/* The Chart pushed to the right */
+.chart-container {
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  height: 50px;
+  margin-bottom: 5px;
+}
+
+.chart-bar {
+  width: 6px;
+  border-radius: 2px;
+  /* Multi-color gradient for bars to match screenshot */
+  background: linear-gradient(180deg, #00d4ff 0%, #0055ff 100%); 
+}
+
+/* --- 2. INCOME CARD (Teal Gradient Background) --- */
+.income-card {
+  flex: 1;
+  /* The Teal-to-Black Gradient from your screenshot */
+  background: linear-gradient(110deg, #004d40 0%, #0d0d0d 80%);
+  border: 1px solid #004d40;
+}
+
+/* --- 3. EXPENSE CARD (Dark) --- */
+.expense-card {
+  flex: 1;
+  background-color: #171717;
+}
+
+/* --- TEXT & ICONS --- */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.card-title {
+  font-size: 1rem;
+  color: #ccc;
+  font-weight: 500;
+}
+
+.amount-text {
+  font-size: 2rem;
+  font-weight: 600;
+  margin: 10px 0 5px 0;
+}
+
+.trend-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.trend-percentage {
+  font-weight: bold;
+}
+.trend-percentage.green { color: #00e676; }
+.trend-percentage.orange { color: #ff9100; }
+
+/* Icon Boxes (Top Right) */
+.icon-box {
+  width: 35px;
+  height: 35px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.green-box { background: rgba(0, 230, 118, 0.2); color: #00e676; }
+.lime-box  { background: rgba(204, 255, 0, 0.2); color: #ccff00; }
+
+/* Filter Pills (e.g., "This Month") */
+.pill-container {
+  display: flex;
+  gap: 10px;
+}
+.pill {
+  font-size: 0.75rem;
+  color: #666;
+  padding: 5px 10px;
+  border-radius: 15px;
+  cursor: pointer;
+}
+.pill.active {
+  border: 1px solid #00d4ff;
+  color: #fff;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 900px) {
+  .stats-container {
+    flex-wrap: wrap;
+  }
+  .budget-card {
+    flex: 100%; /* Full width on tablet */
+  }
+  .income-card, .expense-card {
+    flex: 1; /* Split row on tablet */
+  }
+}
+@media (max-width: 600px) {
+  .stats-container {
+    flex-direction: column;
+  }
+}
